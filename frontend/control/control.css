@@ -1,0 +1,91 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #14181f;
+  color: #e8ecf1;
+  font-family: system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  background: #1c222c;
+}
+
+h1 {
+  margin: 0;
+  font-size: 22px;
+}
+
+h2 {
+  margin: 0 0 12px;
+  font-size: 16px;
+  opacity: 0.8;
+}
+
+#status {
+  font-size: 14px;
+  color: #e66;
+}
+
+#status.ok {
+  color: #5c5;
+}
+
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 16px;
+  display: grid;
+  gap: 16px;
+}
+
+.card {
+  background: #1c222c;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+/* Two columns on a phone, four across on a tablet */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+@media (min-width: 600px) {
+  .buttons {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Big touch targets for a tablet */
+button {
+  min-height: 72px;
+  font-size: 20px;
+  font-weight: 600;
+  color: inherit;
+  background: #262e3a;
+  border: 2px solid #3a4352;
+  border-radius: 12px;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+/* The button for the mode that's currently showing */
+button.active {
+  background: #2f6fed;
+  border-color: #2f6fed;
+}
+
+.hidden {
+  display: none;
+}

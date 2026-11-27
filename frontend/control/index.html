@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Control</title>
+  <link rel="stylesheet" href="control.css">
+</head>
+<body>
+
+  <header>
+    <h1>Control</h1>
+    <span id="status">connecting...</span>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Display Mode</h2>
+      <!-- data-mode must match a mode name the server accepts -->
+      <div class="buttons">
+        <button mode="splash">Splash</button>
+        <button mode="fll-comp">FLL</button>
+        <button mode="ftc-comp">FTC</button>
+        <button mode="frc-comp">FRC</button>
+      </div>
+    </section>
+
+    <!-- Later: match timer controls, audio sliders, etc. -->
+  </main>
+
+  <script src="control.js"></script>
+</body>
+</html>

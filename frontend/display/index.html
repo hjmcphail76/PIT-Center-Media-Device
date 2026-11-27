@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Display</title>
+  <link rel="stylesheet" href="display.css">
+</head>
+<body>
+
+  <!-- One section per mode. The script shows exactly one at a time.
+       Each id must match a mode name from the server. -->
+
+  <section id="splash" class="screen">
+    <!-- <img src="dwr_logo_no_bg.png" alt=""> -->
+    <!-- Added the counter container below -->
+     Splash
+    <div id="datetime-counter"></div>
+  </section>
+
+
+  <section id="fll-comp" class="screen" hidden>
+    <h1>FLL Competition</h1>
+  </section>
+
+  <section id="ftc-comp" class="screen" hidden>
+    <h1>FTC Competition</h1>
+  </section>
+
+  <section id="frc-comp" class="screen" hidden>
+    <h1>FRC Competition</h1>
+  </section>
+
+  <div id="dot"></div>
+
+  <script src="display.js"></script>
+</body>
+</html>

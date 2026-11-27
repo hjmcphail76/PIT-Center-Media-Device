@@ -1,0 +1,51 @@
+/* Fill the whole screen, black background, no scrollbars, hidden mouse (kiosk) */
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #000000;
+  color: #fff;
+  font-family: system-ui, sans-serif;
+  overflow: hidden;
+  cursor: none;
+}
+
+/* Each "screen" for diffrent interface "tabs" covers the full display and centers its content */
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+}
+
+/* The hidden attribute should always win over display:flex above */
+.screen[hidden] {
+  display: none;
+}
+
+h1 {
+  font-size: 8vh;
+  margin: 0;
+}
+
+/* Tiny dot in the corner: green = connected, red = trying to reconnect */
+#dot {
+  position: fixed;
+  right: 1vh;
+  bottom: 1vh;
+  width: 1.5vh;
+  height: 1.5vh;
+  border-radius: 50%;
+  background: #c33;
+}
+
+#dot.ok {
+  background: #3c3;
+}
+
+.hidden {
+  display: none;
+}

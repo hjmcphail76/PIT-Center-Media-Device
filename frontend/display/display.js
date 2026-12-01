@@ -7,6 +7,7 @@ function renderSelectedMode(state) {
     el.hidden = el.id !== state.mode;
   });
 }
+
 const FLL_VIEWS = ["fll-sheet", "fll-timer"];
 
 // Show one FLL subview by id and hide the other(s).

@@ -59,7 +59,7 @@ h1 {
 /* ---- Spreadsheet table ---- */
 #sheet-table {
   --accent: #78be20;   /* green from the logo; change to taste */
-  --rows: 11;          /* display.js overwrites this with the real row count */
+  --rows: 100;          /* display.js overwrites this with the real row count */
   --scale: 1;          /* display.js lowers this when the columns are too wide */
   /* Every row gets the same FIXED height: 94% of the screen height shared
      across the rows, capped so a short table doesn't stretch absurdly.

@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Control</title>
   <link rel="stylesheet" href="control.css">
 </head>
+
 <body>
 
   <header>
@@ -25,7 +27,7 @@
       </div>
     </section>
 
-    <section id="fll-comp-buttons" class="card">
+    <section id="fll-comp-controls" class="card">
       <h2>FLL Match</h2>
       <div class="buttons">
         <button id="timer-start">Start Timer</button>
@@ -36,8 +38,25 @@
     </section>
 
     <!-- Later: audio sliders, etc. -->
+
+
+    <section id="audio-controls" class="card">
+      <h2>Media Controls</h2>
+      <div class="slider-group">
+        <input type="range" min="1" max="100" value="50" class="vertical-slider" id="mic-volume" orient="vertical">
+        <label for="mic-volume">Microphone Volume</label>
+      </div>
+
+      <div class="slider-group">
+        <input type="range" min="1" max="100" value="50" class="vertical-slider" id="music-volume" orient="vertical">
+        <label for="music-volume">Music Volume</label>
+      </div>
+
+      </div>
+
   </main>
 
   <script src="control.js"></script>
 </body>
+
 </html>

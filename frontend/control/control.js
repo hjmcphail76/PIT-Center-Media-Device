@@ -7,9 +7,12 @@ const viewToggle = document.getElementById("view-toggle");
 let currentFllView = "fll-sheet";
 
 function render(state) {
+  console.log("rendering state: %o", state);
   modeButtons.forEach((b) => {
     b.classList.toggle("active", b.getAttribute("mode") === state.mode);
   });
+
+  document.getElementById("fll-comp-controls").hidden = state.mode !== "fll-comp"; // Only show the FLL buttons in FLL mode.
 
   // The button names the view you would switch TO.
   currentFllView = state.fll_view;
@@ -46,7 +49,6 @@ viewToggle.addEventListener("click", () => {
 
 async function setMode(mode) {
   try {
-    console.log("Sending mode:", mode);
 
     const res = await fetch("/api/mode", {
       method: "POST",
@@ -58,8 +60,6 @@ async function setMode(mode) {
       console.error("Server rejected mode:", res.status);
       return;
     }
-
-    console.log("Server response:", await res.json());
 
   } catch (err) {
     console.error("Could not reach server:", err);

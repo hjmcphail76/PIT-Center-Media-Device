@@ -12,15 +12,23 @@
        Each id must match a mode name from the server. -->
 
   <section id="splash" class="screen">
-    <!-- <img src="dwr_logo_no_bg.png" alt=""> -->
-    <!-- Added the counter container below -->
-     Splash
-    <div id="datetime-counter"></div>
+    <img id="logo" src="dwr_logo_no_bg.png" alt="Logo">
+
+    <h1>Welcome to the PIT Center!</h1>
   </section>
 
 
   <section id="fll-comp" class="screen" hidden>
-    <h1>FLL Competition</h1>
+    <div id="fll-sheet" class="subview">
+      <!-- Filled in by display.js from the server's "sheet" messages -->
+      <table id="sheet-table"></table>
+
+    </div>
+
+    <div id="fll-timer" class="subview" hidden>
+      <p id="fll-timer-label">2:30</p>
+    </div>
+
   </section>
 
   <section id="ftc-comp" class="screen" hidden>

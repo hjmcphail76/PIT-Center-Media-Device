@@ -31,6 +31,110 @@ h1 {
   margin: 0;
 }
 
+/* Fill most of the window with the logo, whatever size the file is.
+   width/height make the image box 90% of the screen (so a small file is
+   scaled UP, which max-width/max-height alone never do), and
+   object-fit: contain fits the picture inside that box without stretching
+   or cropping, leaving margins on whichever axis has room to spare. */
+#logo {
+  width: 70vw;
+  height: 70vh;
+  object-fit: contain;
+}
+
+/* Subviews fill the whole screen they live in (here: fll-comp) */
+.subview {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Same trick as .screen[hidden]: the hidden attribute must beat display:flex */
+.subview[hidden] {
+  display: none;
+}
+
+/* ---- Spreadsheet table ---- */
+#sheet-table {
+  --accent: #78be20;   /* green from the logo; change to taste */
+  --rows: 11;          /* display.js overwrites this with the real row count */
+  --scale: 1;          /* display.js lowers this when the columns are too wide */
+  /* Every row gets the same FIXED height: 94% of the screen height shared
+     across the rows, capped so a short table doesn't stretch absurdly.
+     Fixed row heights are what guarantee the table fits vertically,
+     whatever font the machine ends up using. */
+  --row-h: min(calc(94vh / var(--rows)), 12vh);
+  width: 96vw;
+  border-collapse: collapse;
+  font-family: "Bahnschrift", "Roboto Condensed", "DejaVu Sans", "Segoe UI", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  /* Text is about 55% of a row's height, times --scale (the horizontal fit). */
+  font-size: calc(var(--row-h) * 0.55 * var(--scale));
+  white-space: nowrap;  /* one line per row, so the fixed row heights hold */
+}
+
+#sheet-table tr {
+  height: var(--row-h);
+}
+
+#sheet-table th,
+#sheet-table td {
+  padding: 0 0.6em;
+  line-height: 1.1;
+  vertical-align: middle;
+  text-align: center;
+}
+
+#sheet-table th {
+  background: var(--accent);
+  color: #0b0b0b;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Alternating row shading */
+#sheet-table tbody tr:nth-child(odd)  { background: #1a1a1a; }
+#sheet-table tbody tr:nth-child(even) { background: #101010; }
+
+/* Team Name (2nd column) reads better left-aligned. Assumes that column order. */
+#sheet-table th:nth-child(2),
+#sheet-table td:nth-child(2) {
+  text-align: left;
+}
+
+/* Emphasize the last column ("High"). Delete this rule if you don't want it. */
+#sheet-table td:last-child {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+#fll-text-content {
+  margin: 0;
+  padding: 0 5vw;
+  font-size: 10vh;
+}
+
+/* Match timer: huge, bold, and easy to read from across the room.
+   - font-size uses whichever is smaller of 45% of the screen height or 30% of
+     the width, so it fills a 16:9 display but never overflows a narrow one.
+   - tabular-nums gives every digit the same width, so the text doesn't
+     jiggle sideways as the numbers change each second.
+   - The font stack tries a clean "scoreboard" style font first, then falls
+     back to whatever the machine has. */
+#fll-timer-label {
+  margin: 0;
+  font-family: "Bahnschrift", "Roboto Condensed", "DejaVu Sans", "Segoe UI", system-ui, sans-serif;
+  font-size: min(45vh, 30vw);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
 /* Tiny dot in the corner: green = connected, red = trying to reconnect */
 #dot {
   position: fixed;

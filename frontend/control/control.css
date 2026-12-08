@@ -1,11 +1,25 @@
+/* Color scheme shared with the display page: black background, Due West green
+   accent, dark grey panels. Change a color here and it changes everywhere. */
+:root {
+  --bg: #000000;
+  --panel: #1a1a1a;       /* cards and header (the display's odd table rows) */
+  --panel-dark: #101010;  /* buttons and slider tracks (the even table rows) */
+  --border: #333333;
+  --text: #ffffff;
+  --accent: #78be20;      /* green from the logo */
+  --on-accent: #0b0b0b;   /* dark text that sits on top of the green */
+  --ok: #33cc33;          /* connected (same as the display's dot) */
+  --bad: #cc3333;         /* reconnecting */
+}
+
 * {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  background: #14181f;
-  color: #e8ecf1;
+  background: var(--bg);
+  color: var(--text);
   font-family: system-ui, sans-serif;
   -webkit-tap-highlight-color: transparent;
 }
@@ -15,7 +29,8 @@ header {
   justify-content: space-between;
   align-items: center;
   padding: 16px 20px;
-  background: #1c222c;
+  background: var(--panel);
+  border-bottom: 3px solid var(--accent);
 }
 
 h1 {
@@ -26,16 +41,18 @@ h1 {
 h2 {
   margin: 0 0 12px;
   font-size: 16px;
-  opacity: 0.8;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
 }
 
 #status {
   font-size: 14px;
-  color: #e66;
+  color: var(--bad);
 }
 
 #status.ok {
-  color: #5c5;
+  color: var(--ok);
 }
 
 main {
@@ -47,7 +64,7 @@ main {
 }
 
 .card {
-  background: #1c222c;
+  background: var(--panel);
   border-radius: 12px;
   padding: 16px;
 }
@@ -71,8 +88,8 @@ button {
   font-size: 20px;
   font-weight: 600;
   color: inherit;
-  background: #262e3a;
-  border: 2px solid #3a4352;
+  background: var(--panel-dark);
+  border: 2px solid var(--border);
   border-radius: 12px;
 }
 
@@ -82,8 +99,261 @@ button:active {
 
 /* The button for the mode that's currently showing */
 button.active {
-  background: #2f6fed;
-  border-color: #2f6fed;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+/* Layout to place the two volume channels side-by-side */
+.audio-controls-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px 40px;
+  align-items: flex-start;
+}
+
+.slider-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+/* Duck / Mute buttons, as wide as the sliders above them */
+.audio-btn {
+  width: 260px;
+  margin-top: 4px;
+}
+
+/* Mute is shown in red so "the mic is off" is impossible to miss */
+button.muted {
+  background: var(--bad);
+  border-color: var(--bad);
+  color: var(--text);
+}
+
+/* Mic: a single vertical slider with its number beside it */
+.mic-wrap {
+  width: 260px;
+  height: 260px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.mic-slider {
+  height: 260px;
+  margin: 0;
+}
+
+.mic-slider.is-muted {
+  opacity: 0.35;
+}
+
+.mic-readout {
+  min-width: 64px;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* Small message at the bottom of the screen, e.g. when a request fails */
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  max-width: 90vw;
+  padding: 12px 20px;
+  background: var(--bad);
+  color: var(--text);
+  border-radius: 10px;
+  font-size: 16px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+#toast.show {
+  opacity: 1;
+}
+
+/* Flexbox column to stack the vertical slider perfectly above its label */
+.slider-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: sans-serif;
+  font-size: 14px;
+}
+
+/* ---- Two-handle Low / High slider ---------------------------------------
+   One vertical track with two handles. Green handle = High (right label),
+   white handle = Low (left label). JS keeps Low <= High. The handles are
+   positioned with --low and --high (0 to 1), set by control.js. */
+.range-slider {
+  --thumb-h: 36px;          /* keep in sync with THUMB_H in control.js */
+  --thumb-w: 72px;
+  --track-w: 28px;
+  position: relative;
+  width: 260px;
+  height: 260px;
+  margin-bottom: 10px;
+  touch-action: none;       /* the page must not scroll while dragging */
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: pointer;
+}
+
+.range-track,
+.range-fill {
+  position: absolute;
+  left: 50%;
+  width: var(--track-w);
+  transform: translateX(-50%);
+  border-radius: 14px;
+}
+
+.range-track {
+  top: calc(var(--thumb-h) / 2);
+  bottom: calc(var(--thumb-h) / 2);
+  background: var(--panel-dark);
+  border: 2px solid var(--border);
+}
+
+/* The green band between Low and High: the range in use */
+.range-fill {
+  bottom: calc(var(--thumb-h) / 2 + (100% - var(--thumb-h)) * var(--low));
+  top: calc(var(--thumb-h) / 2 + (100% - var(--thumb-h)) * (1 - var(--high)));
+  background: var(--accent);
+  opacity: 0.45;
+  border-radius: 6px;
+}
+
+.range-thumb {
+  position: absolute;
+  left: 50%;
+  bottom: calc((100% - var(--thumb-h)) * var(--pos));
+  width: var(--thumb-w);
+  height: var(--thumb-h);
+  transform: translateX(-50%);
+  border: 2px solid var(--on-accent);
+  border-radius: 10px;
+  outline-offset: 3px;
+}
+
+.range-high {
+  --pos: var(--high);
+  background: var(--accent);
+  z-index: 2;
+}
+
+.range-low {
+  --pos: var(--low);
+  background: #e8e8e8;
+  z-index: 1;
+}
+
+.range-thumb:focus-visible {
+  outline: 2px solid var(--text);
+}
+
+/* The handle whose level the music is at right now (High normally, Low while
+   ducked) gets a green glow. */
+.range-thumb.in-effect {
+  box-shadow: 0 0 0 3px var(--accent), 0 0 14px 4px rgba(120, 190, 32, 0.6);
+}
+
+.range-thumb.dragging {
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.35);
+}
+
+/* The readout beside each handle: High on the right, Low on the left, so the
+   two never overlap even when the handles are close together. */
+.range-label {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  font-size: 15px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.range-label small {
+  font-weight: 500;
+  font-size: 12px;
+  opacity: 0.7;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-right: 4px;
+}
+
+.range-high .range-label {
+  left: calc(100% + 10px);
+  color: var(--accent);
+}
+
+.range-low .range-label {
+  right: calc(100% + 10px);
+  color: var(--text);
+}
+
+/* The old single vertical slider. appearance: none turns off the browser's built-in look
+   so we can style the track and thumb ourselves (rules below). */
+.vertical-slider {
+  writing-mode: vertical-lr;
+  direction: rtl;           /* makes 100 the top and 1 the bottom */
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+
+  width: 64px;              /* was 20px: the whole touch area */
+  height: 200px;
+  margin: 0 0 10px;         /* space between slider and label */
+  cursor: pointer;
+}
+
+/* Track (the groove the thumb slides in) */
+.vertical-slider::-webkit-slider-runnable-track {
+  width: 28px;
+  background: var(--panel-dark);
+  border: 2px solid var(--border);
+  border-radius: 14px;
+}
+
+.vertical-slider::-moz-range-track {
+  width: 28px;
+  background: var(--panel-dark);
+  border: 2px solid var(--border);
+  border-radius: 14px;
+}
+
+/* Thumb (the handle you drag) */
+.vertical-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 60px;
+  height: 28px;
+  margin-left: -16px;       /* centers the wider thumb on the track */
+  background: var(--accent);
+  border: 2px solid var(--on-accent);
+  border-radius: 10px;
+}
+
+.vertical-slider::-moz-range-thumb {
+  width: 56px;
+  height: 24px;
+  background: var(--accent);
+  border: 2px solid var(--on-accent);
+  border-radius: 10px;
+}
+
+.vertical-slider:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 8px;
 }
 
 .hidden {
@@ -91,5 +361,5 @@ button.active {
 }
 
 [hidden] {
-    display: none !important;
+  display: none !important;
 }

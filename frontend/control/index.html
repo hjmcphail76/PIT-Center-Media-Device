@@ -37,23 +37,32 @@
       </div>
     </section>
 
-    <!-- Later: audio sliders, etc. -->
-
-
     <section id="audio-controls" class="card">
       <h2>Media Controls</h2>
-      <div class="slider-group">
-        <input type="range" min="1" max="100" value="50" class="vertical-slider" id="mic-volume" orient="vertical">
-        <label for="mic-volume">Microphone Volume</label>
-      </div>
 
-      <div class="slider-group">
-        <input type="range" min="1" max="100" value="50" class="vertical-slider" id="music-volume" orient="vertical">
-        <label for="music-volume">Music Volume</label>
-      </div>
+      <div class="audio-controls-container">
+        <!-- Music: two presets on one track (filled in by control.js).
+             Green = High (normal), white = Low (ducked). The Duck button
+             fades between them. -->
+        <div class="slider-group">
+          <div class="slider-title">Music</div>
+          <div class="range-slider" id="music-range" data-setting="music" data-label="Music"></div>
+          <button id="duck-toggle" class="audio-btn">Duck Music</button>
+        </div>
 
+        <!-- Mic: one constant level plus a mute switch -->
+        <div class="slider-group">
+          <div class="slider-title">Microphone</div>
+          <div class="mic-wrap">
+            <input type="range" min="0" max="100" value="70" class="vertical-slider mic-slider" id="mic-volume" aria-label="Microphone volume">
+            <div class="mic-readout" id="mic-readout">70</div>
+          </div>
+          <button id="mic-mute" class="audio-btn">Mute Mic</button>
+        </div>
       </div>
+    </section>
 
+    
   </main>
 
   <script src="control.js"></script>

@@ -7,9 +7,10 @@ from fastapi import FastAPI, HTTPException, Request, WebSocket, WebSocketDisconn
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
+import uvicorn
 import ha_rest_api
 from sheet import SheetWatcher
-import timer
+import timer # type: ignore
 from state import AppState, FllView
 
 # The api interfaces between the python backend (tracks the match timer, system
@@ -260,3 +261,7 @@ async def ws_endpoint(ws: WebSocket):
 # html=True serves index.html when the folder URL is requested.
 app.mount("/display", StaticFiles(directory=FRONTEND / "display", html=True), name="display")
 app.mount("/control", StaticFiles(directory=FRONTEND / "control", html=True), name="control")
+
+
+if __name__ == "__main__":
+    uvicorn.run("main:app", host="127.0.0.1", port=8000, reload=True)
